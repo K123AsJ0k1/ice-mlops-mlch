@@ -64,13 +64,13 @@ difficulty: "Intermediate"
 
 28. <span id="used-material-28"></span> [SLURM Sacct](https://slurm.schedmd.com/sacct.html)
 
-29. <span id="used-material-29"></span> [GPU-accelerated machine learning](https://docs.csc.fi/support/tutorials/ml-guide/gpu/)
+29. <span id="used-material-29"></span> [CSC GPU-accelerated machine learning](https://docs.csc.fi/support/tutorials/ml-guide/gpu/)
 
-30. <span id="used-material-30"></span> [Performance analysis strategies](https://docs.lumi-supercomputer.eu/development/profiling/strategies/)
+30. <span id="used-material-30"></span> [LUMI Performance analysis strategies](https://docs.lumi-supercomputer.eu/development/profiling/strategies/)
 
-31. <span id="used-material-31"></span> [Energy consumption](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/jobenergy/)
+31. <span id="used-material-31"></span> [LUMI Energy consumption](https://docs.lumi-supercomputer.eu/runjobs/scheduled-jobs/jobenergy/)
 
-32. <span id="used-material-32"></span> [Billing policy](https://docs.lumi-supercomputer.eu/runjobs/lumi_env/billing/)
+32. <span id="used-material-32"></span> [LUMI Billing policy](https://docs.lumi-supercomputer.eu/runjobs/lumi_env/billing/)
 
 ## Why use high-performance computing?
 
