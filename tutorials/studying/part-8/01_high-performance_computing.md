@@ -161,14 +161,16 @@ csc-workspaces
 lumi-workspaces
 ```
 
-With this, please read |[(16)](#used-material-16), [(17)](#used-material-17), [(18)](#used-material-18), [(19)](#used-material-19)| to understanad the Luste file system. A summary of these is the following file management best practices:
+With this, please read |[(16)](#used-material-16), [(17)](#used-material-17), [(18)](#used-material-18), [(19)](#used-material-19)| to understanad the Luster file system. A summary of these is the following file management best practices:
 
 - Try to avoid creating or using large amounts of small files
 - Personal directories are used for configuration files and minor personal data
 - Scratch directories are used for temporary input and output files of programs
 - Project directories are used for storing shared code and programs
 
-A good rule of thumb, when working with HPC platforms is to consider and recheck your actions against available documentation to confirm that there will not be any effects on the cluster performance. Bad practices can and will effect other cluster users, which is why it is recommended to be more careful with HPC platforms than local and cloud platfroms, where your mistakes only effect you. This need to double check is especially important, when we start to create the automation for HPC interactions, because bad code that runs multiple times a second can slow down services and at worst crash the whole system. 
+A good rule of thumb, when working with HPC platforms is to consider and recheck your actions against available documentation to confirm that there will not be any effects on the cluster performance. Bad practices can and will effect other cluster users, which is why it is recommended to be more careful with HPC platforms than local and cloud platfroms, where your mistakes only effect you. 
+
+This need to double check is especially important, when we start to create the automation for HPC interactions, because bad code that runs multiple times a second can slow down services and at worst crash the whole system. 
 
 ## How to use SLURM?
 
@@ -237,7 +239,7 @@ sacct
 
 With this, we can interact with SLURM for our use case. You can find further material in [(26)](#used-material-26).
 
-## How to use SACCT?
+## How to use Sacct?
 
 Please read |[(27)](#used-material-27), [(28)](#used-material-28)| to understand how SLURM Sacct can be used to monitor jobs. In our case we will collect data from jobs in the following way:
 
@@ -277,16 +279,16 @@ We will use these fields later to obtain performance approximations for the Ray 
 For our use case, the most important categories to monitor are:
 
 1. Logs
-2. Billing units
+2. Consumption
 3. Efficiency
 
-For logs, we can store the created log files for further debugging by downloading them and storing them in Allas. Unfortunately, billing units and efficiency are trickier. Please check |[(29)](#used-material-29), [(30)](#used-material-30), [(31)](#used-material-31)| to understand how billing and effiency monitoring is done. In the case of Roihu, we can get both using: 
+For logs, we can store the files created by the batch job for further debugging by downloading them and storing them in Allas. Unfortunately, consumption and efficiency are trickier. Please check |[(29)](#used-material-29), [(30)](#used-material-30), [(31)](#used-material-31)| to understand how consumption and effiency monitoring is done. In the case of Roihu, we can get both using: 
 
 ```
 seff (job_id)
 ```
 
-LUMI has no such command, so we need to use Sacct alongside the formulas in [(32)](#used-material-32) for billing units. Fortunately, we can use CUDA and ROCm commands to measure GPU utilization and provide more accurate job efficiency:
+LUMI has no such command, so we need to use Sacct alongside the formulas in [(32)](#used-material-32) to calculate consumption. Fortunately, we can use CUDA and ROCm commands to measure GPU utilization and provide more accurate job efficiency:
 
 ```
 # Roihu
