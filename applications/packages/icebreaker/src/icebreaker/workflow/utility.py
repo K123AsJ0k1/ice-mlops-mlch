@@ -1100,7 +1100,7 @@ def workflow_create_unified_answer_dataset(
         raise ImportError("workflow/utility failed to import", e)
 
     joined_rows = []
-    record_index = 0
+    record_index = 1
     for dataset_path in dataset_paths:
         data_object = objects_get_data(
             swift_client = swift_client,
@@ -1127,14 +1127,14 @@ def workflow_create_unified_answer_dataset(
         wanted_columns = dataset_details['wanted-columns']
         filtered_df = object_df[wanted_columns].copy()
         for index, row in filtered_df.iterrows():
-            #modified_row = row.copy()
-            #modified_row['assistant-record-index'] = record_index
-            joined_rows.append(row)
+            modified_row = row.copy()
+            modified_row['assistant-record-index'] = record_index
+            joined_rows.append(modified_row)
             record_index += 1
 
     unified_dataset = pd.DataFrame(joined_rows)
     unified_dataset = unified_dataset.reset_index(drop = True)
-    unified_dataset.columns = unified_dataset.columns.str.replace('_','-')
+    #unified_dataset.columns = unified_dataset.columns.str.replace('_','-')
 
     dataset_name = 'unified-dataset'
     path_name = f'{dataset_name}.parquet'
@@ -1239,7 +1239,7 @@ def workflow_create_unified_judged_dataset(
     '''
 
     joined_rows = []
-    record_index = 0
+    record_index = 1
     for dataset_path in dataset_paths:
         data_object = objects_get_data(
             swift_client = swift_client,
@@ -1268,7 +1268,7 @@ def workflow_create_unified_judged_dataset(
         for index, row in filtered_df.iterrows():
             modified_row = row.copy()
             modified_row['judge-record-index'] = record_index
-            joined_rows.append(modified_row)
+            joined_rows.append(row)
             record_index += 1
 
         #df_list.append(object_df[wanted_columns])
@@ -1433,7 +1433,7 @@ def workflow_model_evaluation_report(
         from ..evaluation.use import evalution_model_report
     except ImportError as e:
         raise ImportError("workflow/utility failed to import", e)
-
+    # This needs unique record-indexes to work
     gen_dfs = {}
     model_dfs = {}
     for dataset_path in dataset_paths:
@@ -1498,13 +1498,6 @@ def workflow_model_evaluation_report(
                 target_df = enriched_judge_df,
                 parameters = parameters
             )
-
-
-    # What we want is the following
-        # Model effiency plus behavior controller checks
-        # RAG metrics would also be nice
-        # behavior controller
-        # checks also for the report
 
     return {
         'dataset': enriched_judge_df,
