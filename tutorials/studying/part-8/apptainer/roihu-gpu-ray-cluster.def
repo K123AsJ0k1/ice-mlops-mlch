@@ -1,0 +1,12 @@
+Bootstrap: docker
+From: satama.csc.fi/r_installation_aida/vllm:0.29.0_cuda13_roihu
+
+%post
+    export PIP_CACHE_DIR=/tmp/pip-cache
+    pip install --no-cache-dir --no-deps "icebreaker @ git+https://github.com/K123AsJ0k1/ice-mlops-mlch.git@main#subdirectory=applications/packages/icebreaker"
+    pip install --no-cache-dir "redis==7.3.0"
+    pip install --no-cache-dir "qdrant-client==1.18.0"
+    pip install --no-cache-dir "fasttext-wheel==0.9.2"
+    pip install --no-cache-dir "fasttext-numpy2==0.10.4"
+    pip install --no-cache-dir "magika==1.0.3"
+    pip install --no-cache-dir "sentence-transformers==6.2.0"
