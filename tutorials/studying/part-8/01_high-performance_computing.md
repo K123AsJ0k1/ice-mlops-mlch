@@ -161,7 +161,7 @@ csc-workspaces
 lumi-workspaces
 ```
 
-With this, please read |[(16)](#used-material-16), [(17)](#used-material-17), [(18)](#used-material-18), [(19)](#used-material-19)| to understanad the Luster file system. A summary of these is the following file management best practices:
+With this, please read |[(16)](#used-material-16), [(17)](#used-material-17), [(18)](#used-material-18), [(19)](#used-material-19)| to understand the Luster file system. A summary of these is the following file management best practices:
 
 - Try to avoid creating or using large amounts of small files
 - Personal directories are used for configuration files and minor personal data
