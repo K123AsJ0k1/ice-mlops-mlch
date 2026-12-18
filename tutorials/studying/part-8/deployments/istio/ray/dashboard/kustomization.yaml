@@ -1,0 +1,3 @@
+resources:
+- ray-hpc-1-virtualservice.yaml
+- ray-hpc-2-virtualservice.yaml

@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: openssh-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: openssh-server
+  template:
+    metadata:
+      labels:
+        app: openssh-server
+    spec:
+      containers:
+      - name: openssh-server
+        image: lscr.io/linuxserver/openssh-server:10.2_p1-r0-ls226
+        ports:
+        - containerPort: 2222
+          name: ssh
+        - containerPort: 8125
+          name: h1-rd
+          protocol: TCP
+        - containerPort: 8351 
+          name: h1-rs
+          protocol: TCP
+        - containerPort: 8126
+          name: h2-rd
+          protocol: TCP
+        - containerPort: 8352 
+          name: h2-rs
+          protocol: TCP
+        env:
+        - name: PUID
+          value: "1000"
+        - name: PGID
+          value: "1000"
+        - name: TZ
+          value: "Etc/UTC"
+        - name: PUBLIC_KEY_FILE
+          value: "/config/.ssh/authorized_keys"
+        - name: USER_NAME
+          value: "mlch-bridge-user"
+        - name: PASSWORD_ACCESS
+          value: "false"
+        volumeMounts:
+        - name: public-key-volume
+          mountPath: /config/.ssh/authorized_keys
+          subPath: authorized_keys 
+          readOnly: true
+        - name: custom-init-volume
+          mountPath: /custom-cont-init.d/99-enable-forwarding.sh
+          subPath: 99-enable-forwarding.sh
+      volumes:
+      - name: public-key-volume
+        secret:
+          secretName: ssh-public-keys 
+      - name: custom-init-volume
+        configMap:
+          name: openssh-custom-init
+          defaultMode: 0755
